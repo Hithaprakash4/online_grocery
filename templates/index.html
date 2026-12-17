@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Online Grocery Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🛒 FreshMart</h1>
+    <p>Fresh groceries at your doorstep!</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="#products">Products</a>
+</nav>
+
+<section class="welcome">
+    <h2>Welcome to FreshMart!</h2>
+    <p>Shop fresh fruits, vegetables and daily essentials.</p>
+    <a href="#products" class="shop-btn">Shop Now</a>
+</section>
+
+<main id="products">
+    <h2>Our Grocery Products</h2>
+    <p class="subtitle">Choose from our daily essentials</p>
+
+    <div class="products">
+        {% for product in products %}
+        <div class="product">
+
+            <div class="emoji">
+                {% if product.category == "Fruits" %}
+                    🍎
+                {% elif product.category == "Vegetables" %}
+                    🥕
+                {% elif product.category == "Dairy" %}
+                    🥛
+                {% elif product.category == "Bakery" %}
+                    🍞
+                {% else %}
+                    🌾
+                {% endif %}
+            </div>
+
+            <h3>{{ product.name }}</h3>
+            <p class="category">{{ product.category }}</p>
+            <p class="price">₹{{ product.price }}</p>
+
+            <a href="{{ url_for('product', product_id=product.id) }}" class="buy-btn">
+                View Product
+            </a>
+
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 FreshMart | Online Grocery Shopping</p>
+    <p>Freshness Delivered Every Day!</p>
+</footer>
+
+</body>
+</html>

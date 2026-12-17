@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - FreshMart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>🛒 FreshMart</h1>
+    <p>Complete your grocery order</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/#products">Products</a>
+</nav>
+
+<main class="checkout-container">
+
+    <div class="checkout-card">
+
+        <h2>Checkout</h2>
+
+        <div class="order-summary">
+            <h3>Selected Product</h3>
+            <p>Product: <strong>{{ product.name }}</strong></p>
+            <p>Price: <strong>₹{{ product.price }}</strong></p>
+        </div>
+
+        <form method="POST">
+
+            <label for="name">Customer Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required>
+
+            <label for="address">Delivery Address</label>
+            <textarea id="address" name="address"
+                      placeholder="Enter your full address"
+                      required></textarea>
+
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity"
+                   value="1" min="1" required>
+
+            <button type="submit" class="buy-btn">
+                Place Order
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="{{ url_for('product', product_id=product.id) }}" class="back-btn">
+            ← Back to Product
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 FreshMart | Online Grocery Shopping</p>
+</footer>
+
+</body>
+</html>
